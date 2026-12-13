@@ -386,7 +386,8 @@ if((T.bookings||[]).length){
     const inner = `${icon(isStay(b)?'bed':'ticket', isStay(b)?'var(--indigo)':'var(--orange)')}
       <span class="lab"><span class="t">${esc(b.title)}${b.status?`<span class="pill ${tagKind(b.status)}">${esc(b.status)}</span>`:''}</span>
       <span class="d">${esc([b.time,b.address,b.note].filter(Boolean).join(' · '))}</span></span>`;
-    return (b.q||b.address) ? `<a class="row ico" href="${gmap(b.q||b.address)}" target="_blank" rel="noopener">${inner}${I('chev','chev')}</a>` : `<div class="row ico">${inner}</div>`;
+    const href = /^(https:\/\/|[\w.-]+\.pdf$)/.test(b.url||'') ? b.url : (b.q||b.address) ? gmap(b.q||b.address) : '';
+    return href ? `<a class="row ico" href="${esc(href)}" target="_blank" rel="noopener">${inner}${I('chev','chev')}</a>` : `<div class="row ico">${inner}</div>`;
   }).join('')}</div></section>`;
 }
 
@@ -469,6 +470,14 @@ function dayCard(d,i){
   return s + `</section>`;
 }
 function mapCard(){
+  if(T.map.segments?.length){
+    const rows=T.map.segments.map(seg=>{
+      const pts=seg.ids.map(id=>T.map.points[id]);
+      const url=routeUrl(pts,seg.mode);
+      return `<a class="row ico noexp" href="${esc(url)}" target="_blank" rel="noopener">${icon('route',dayColor(days[seg.day],seg.day))}<span class="lab t">${esc(seg.label)}</span>${I('out','go')}</a>`;
+    });
+    return `<section class="sec" id="map"><div class="sh"><h2>路线地图</h2><span class="aside">${esc(T.map.subtitle)}</span></div><div class="grp"><div class="mapwrap">${renderMap('')}</div>${rows.join('')}</div><p class="sf">点图钉查看地点，点列表打开 Google 地图。28 日按车票选择车站。</p></section>`;
+  }
   const all = routeUrl(allRoutePts(), T.travelmode || inferMode());
   const per = days.length>1 ? days.map((d,i)=>[d,i,routeUrl(dayPts(d),dayMode(d))]).filter(x=>x[2]) : [];
   return `<section class="sec" id="map"><div class="sh"><h2>路线地图</h2>${T.map.subtitle?`<span class="aside">${esc(T.map.subtitle)}</span>`:''}</div>

@@ -1,0 +1,724 @@
+{
+  "title": "马德里圣诞漫步",
+  "subtitle": "Madrid · 5 天 4 晚",
+  "theme": "terracotta",
+  "people": 2,
+  "mode": "步行＋地铁",
+  "updated": "2026-12-13",
+  "tz": "Europe/Madrid",
+  "dates": {
+    "start": "2026-12-24",
+    "end": "2026-12-28"
+  },
+  "overview": "圣诞节在市中心步行，周六游览王宫和德波神庙外围，周日逛市集、参观普拉多。所有时间均为马德里当地时间。",
+  "days": [
+    {
+      "title": "平安夜",
+      "items": [
+        {
+          "title": "平安夜 · 自由活动",
+          "note": "视体力欣赏 Gran Vía 灯饰。平安夜部分商店提前打烊。",
+          "place": "Estación de Metro Gran Vía, Madrid, España"
+        }
+      ],
+      "color": "main",
+      "route": [],
+      "mapLabel": "平安夜"
+    },
+    {
+      "title": "圣诞节 · 公园与灯饰",
+      "items": [
+        {
+          "time": "09:30",
+          "title": "早餐与 Gran Vía",
+          "note": "沿大街向东至大都会大厦。",
+          "place": "Edificio Metrópolis, Madrid, España",
+          "pt": "m"
+        },
+        {
+          "time": "11:00",
+          "title": "西贝莱斯广场",
+          "note": "看喷泉和宫殿外观。",
+          "place": "Plaza de Cibeles, Madrid, España",
+          "pt": "ci"
+        },
+        {
+          "time": "11:30",
+          "title": "阿尔卡拉门",
+          "note": "从这里进入丽池公园。",
+          "place": "Puerta de Alcalá, Madrid, España",
+          "pt": "a"
+        },
+        {
+          "time": "12:00",
+          "title": "丽池公园",
+          "note": "沿湖散步至阿方索十二世纪念碑。",
+          "place": "Estanque Grande del Retiro, Madrid, España",
+          "pt": "r"
+        },
+        {
+          "time": "14:00",
+          "title": "圣诞午餐与午休",
+          "note": "节日菜单和营业时间请提前确认。"
+        },
+        {
+          "time": "17:00",
+          "title": "太阳门广场",
+          "note": "熊与草莓树、零公里标志。",
+          "place": "Puerta del Sol, Madrid, España",
+          "pt": "s"
+        },
+        {
+          "time": "18:00",
+          "title": "马约尔广场",
+          "note": "沿 Calle Mayor 步行，晚餐后经 Callao 欣赏灯饰。",
+          "place": "Plaza Mayor, Madrid, España",
+          "pt": "p"
+        }
+      ],
+      "color": "blue",
+      "route": [
+        "g",
+        "m",
+        "ci",
+        "a",
+        "r",
+        "g",
+        "s",
+        "p",
+        "call",
+        "g"
+      ],
+      "mapLabel": "25 日",
+      "dashed": [
+        4
+      ]
+    },
+    {
+      "title": "王宫与日落",
+      "items": [
+        {
+          "time": "09:15",
+          "title": "东方广场",
+          "note": "路过皇家歌剧院，预留安检时间。",
+          "place": "Plaza de Oriente, Madrid, España",
+          "pt": "o"
+        },
+        {
+          "time": "10:00",
+          "title": "马德里王宫",
+          "note": "待购票，备选 10:30 或 11:00。",
+          "place": "Palacio Real de Madrid, Plaza de la Armería, Madrid, España",
+          "pt": "k"
+        },
+        {
+          "time": "12:30",
+          "title": "阿尔穆德纳主教座堂",
+          "note": "建议捐赠 €1，博物馆和穹顶另购票。",
+          "place": "Catedral de la Almudena, Madrid, España",
+          "pt": "c"
+        },
+        {
+          "time": "13:15",
+          "title": "午餐与花园",
+          "note": "餐后约 14:45 去萨巴蒂尼花园。",
+          "place": "Jardines de Sabatini, Madrid, España",
+          "pt": "j"
+        },
+        {
+          "time": "15:45",
+          "title": "西班牙广场",
+          "note": "咖啡休息，步行至神庙。",
+          "place": "Plaza de España, Madrid, España",
+          "pt": "e"
+        },
+        {
+          "time": "16:45",
+          "title": "德波神庙外围",
+          "note": "内部已满，未预约。外围看日落无需门票，预计 17:55 日落。",
+          "place": "Templo de Debod, Calle de Ferraz 1, Madrid, España",
+          "pt": "d"
+        },
+        {
+          "time": "18:15",
+          "title": "Gran Vía 晚餐",
+          "note": "沿街购物和晚餐。",
+          "place": "Plaza del Callao, Madrid, España",
+          "pt": "call"
+        }
+      ],
+      "color": "accent",
+      "route": [
+        "g",
+        "o",
+        "k",
+        "c",
+        "j",
+        "e",
+        "d",
+        "call",
+        "g"
+      ],
+      "mapLabel": "26 日"
+    },
+    {
+      "title": "周日市集与普拉多",
+      "items": [
+        {
+          "time": "09:15",
+          "title": "地铁去 La Latina",
+          "note": "Gran Vía 乘 5 号线往 Casa de Campo 方向。",
+          "place": "Estación de Metro Gran Vía, Madrid, España"
+        },
+        {
+          "time": "09:40",
+          "title": "El Rastro 跳蚤市场",
+          "note": "逛古董旧物，留意随身物品。",
+          "place": "Plaza de Cascorro, El Rastro, Madrid, España",
+          "pt": "el"
+        },
+        {
+          "time": "11:40",
+          "title": "La Latina 老街",
+          "note": "12:30 左右吃 Tapas。",
+          "place": "Calle de la Cava Baja, Madrid, España",
+          "pt": "b"
+        },
+        {
+          "time": "14:00",
+          "title": "圣安娜广场与文学区",
+          "note": "沿 Calle de las Huertas 向东。",
+          "place": "Plaza de Santa Ana, Madrid, España",
+          "pt": "sa"
+        },
+        {
+          "time": "15:00",
+          "title": "普拉多博物馆",
+          "note": "待确认。优先看《宫娥》《人间乐园》《1808 年 5 月 3 日》。也可选 17:00–19:00 免费时段，入场限流。",
+          "place": "Museo Nacional del Prado, Paseo del Prado, Madrid, España",
+          "pt": "pr"
+        },
+        {
+          "time": "18:30",
+          "title": "晚餐",
+          "note": "如选择免费时段，改为闭馆后用餐。",
+          "place": ""
+        }
+      ],
+      "color": "green",
+      "route": [
+        "g",
+        "l",
+        "el",
+        "b",
+        "sa",
+        "pr",
+        "h",
+        "g"
+      ],
+      "dashed": [
+        0
+      ],
+      "mapLabel": "27 日"
+    },
+    {
+      "title": "丘埃卡与下一站",
+      "items": [
+        {
+          "time": "09:00",
+          "title": "早餐与散步",
+          "note": "根据当日列车时间调整。"
+        },
+        {
+          "time": "10:00",
+          "title": "Chueca 街区",
+          "note": "沿 Gran Vía 购买伴手礼。",
+          "place": "Plaza de Chueca, Madrid, España",
+          "pt": "ch"
+        }
+      ],
+      "color": "#9955bb",
+      "route": [
+        "g",
+        "ch",
+        "call"
+      ],
+      "mapLabel": "28 日"
+    }
+  ],
+  "todos": [
+    {
+      "text": "确认 28 日高铁、车站和发车时间",
+      "due": "尽快",
+      "done": false,
+      "urgent": true
+    },
+    {
+      "text": "预订 25 日圣诞午餐与晚餐",
+      "due": "尽快",
+      "done": false,
+      "urgent": true
+    },
+    {
+      "text": "确定普拉多 15:00 付费或 17:00 免费入场",
+      "due": "尽快",
+      "done": false
+    },
+    {
+      "text": "核对王宫 26 日两人票",
+      "due": "12/19 查票提醒已设",
+      "done": false
+    },
+    {
+      "text": "离线保存订单、车票和门票，确认手机能拨打西班牙电话",
+      "due": "12/23",
+      "done": false
+    },
+    {
+      "text": "查询德波神庙余票",
+      "due": "12/13 查询已满，改为外围看日落",
+      "done": true
+    }
+  ],
+  "bookings": [
+    {
+      "title": "王宫 · 12/26 10:00",
+      "status": "待购票",
+      "note": "两人自助参观，普通票 €18/人，另计手续费。教师免票资格待核实。",
+      "url": "https://tickets.patrimonionacional.es/es/tickets/palacio-real-de-madrid"
+    },
+    {
+      "title": "普拉多 · 12/27",
+      "status": "待确认",
+      "note": "普通票 €15/人，周日 17 点起公众免费时段。",
+      "url": "https://entradas.museodelprado.es/"
+    },
+    {
+      "title": "德波神庙 · 12/26",
+      "status": "内部已满",
+      "note": "点击复查退票。室外观景不受影响。",
+      "url": "https://servpub.madrid.es/TemploDebod/Login"
+    }
+  ],
+  "tips": [
+    {
+      "title": "圣诞节营业时间",
+      "text": "25 日王宫、普拉多闭馆。提前确认餐厅营业时间和交通安排。"
+    }
+  ],
+  "distance": "远途",
+  "dest": "马德里",
+  "types": [
+    "城市",
+    "美食"
+  ],
+  "pinned": true,
+  "highlights": [
+    "圣诞灯饰",
+    "王宫与日落",
+    "普拉多"
+  ],
+  "transport": {
+    "title": "交通",
+    "lines": [
+      {
+        "label": "12/27 市集",
+        "text": "Gran Vía 乘 5 号线往 Casa de Campo，在 La Latina 下车。"
+      },
+      {
+        "label": "12/28 离开",
+        "text": "Atocha 往 Valdecarros 方向，Chamartín 往 Pinar de Chamartín 方向。车站以车票为准。"
+      }
+    ]
+  },
+  "budget": {
+    "title": "两人门票预算",
+    "rows": [
+      {
+        "label": "王宫及普拉多普通票",
+        "est": "€66＋手续费"
+      }
+    ],
+    "total": "约 €66",
+    "note": "仅计王宫和普拉多普通票，不含线上手续费。"
+  },
+  "checklist": [
+    "护照与入境材料",
+    "住宿订单和火车票",
+    "门票二维码",
+    "充电器与漫游",
+    "保暖衣物"
+  ],
+  "map": {
+    "points": {
+      "m": {
+        "name": "大都会",
+        "lat": 40.41902,
+        "lon": -3.69718,
+        "q": "Edificio Metrópolis, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "ci": {
+        "name": "西贝莱斯",
+        "lat": 40.41924,
+        "lon": -3.69309,
+        "q": "Plaza de Cibeles, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "a": {
+        "name": "阿尔卡拉门",
+        "lat": 40.42001,
+        "lon": -3.68874,
+        "q": "Puerta de Alcalá, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "r": {
+        "name": "丽池公园",
+        "lat": 40.41704,
+        "lon": -3.68441,
+        "q": "Estanque Grande del Retiro, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "s": {
+        "name": "太阳门",
+        "lat": 40.41683,
+        "lon": -3.7034,
+        "q": "Puerta del Sol, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "p": {
+        "name": "马约尔",
+        "lat": 40.41536,
+        "lon": -3.7074,
+        "q": "Plaza Mayor, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "end",
+        "dy": 14
+      },
+      "o": {
+        "name": "东方广场",
+        "lat": 40.41837,
+        "lon": -3.71224,
+        "q": "Plaza de Oriente, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": -10
+      },
+      "k": {
+        "name": "王宫",
+        "lat": 40.41698,
+        "lon": -3.71425,
+        "q": "Palacio Real de Madrid, Plaza de la Armería, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "end",
+        "dy": 14
+      },
+      "c": {
+        "name": "主教座堂",
+        "lat": 40.41557,
+        "lon": -3.71456,
+        "q": "Catedral de la Almudena, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "end",
+        "dy": 14
+      },
+      "j": {
+        "name": "萨巴蒂尼",
+        "lat": 40.42038,
+        "lon": -3.71366,
+        "q": "Jardines de Sabatini, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "e": {
+        "name": "西班牙广场",
+        "lat": 40.42339,
+        "lon": -3.7122,
+        "q": "Plaza de España, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": -10
+      },
+      "d": {
+        "name": "德波神庙",
+        "lat": 40.42402,
+        "lon": -3.71782,
+        "q": "Templo de Debod, Calle de Ferraz 1, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": -10
+      },
+      "call": {
+        "name": "卡亚俄",
+        "lat": 40.42013,
+        "lon": -3.70582,
+        "q": "Plaza del Callao, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "g": {
+        "name": "地铁",
+        "lat": 40.42003,
+        "lon": -3.70179,
+        "q": "Estación de Metro Gran Vía, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "l": {
+        "name": "拉拉蒂纳",
+        "lat": 40.41185,
+        "lon": -3.70846,
+        "q": "Estación de Metro La Latina, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "el": {
+        "name": "跳蚤市场",
+        "lat": 40.41094,
+        "lon": -3.70752,
+        "q": "Plaza de Cascorro, El Rastro, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "end",
+        "dy": 14
+      },
+      "b": {
+        "name": "卡瓦街",
+        "lat": 40.41353,
+        "lon": -3.70936,
+        "q": "Calle de la Cava Baja, Madrid, España",
+        "time": false,
+        "label": false,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "sa": {
+        "name": "圣安娜",
+        "lat": 40.41471,
+        "lon": -3.70094,
+        "q": "Plaza de Santa Ana, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": -10
+      },
+      "pr": {
+        "name": "普拉多",
+        "lat": 40.4147,
+        "lon": -3.69213,
+        "q": "Museo Nacional del Prado, Paseo del Prado, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": 14
+      },
+      "ch": {
+        "name": "丘埃卡",
+        "lat": 40.42267,
+        "lon": -3.69769,
+        "q": "Plaza de Chueca, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": false,
+        "anchor": "start",
+        "dy": -10
+      },
+      "at": {
+        "name": "Atocha",
+        "lat": 40.4065,
+        "lon": -3.6896,
+        "q": "Estación Madrid Puerta de Atocha Almudena Grandes, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": true,
+        "anchor": "start",
+        "dy": 14
+      },
+      "cm": {
+        "name": "Chamartín",
+        "lat": 40.472,
+        "lon": -3.682,
+        "q": "Estación Madrid Chamartín Clara Campoamor, Madrid, España",
+        "time": false,
+        "label": true,
+        "offmap": true,
+        "anchor": "start",
+        "dy": 14
+      }
+    },
+    "segments": [
+      {
+        "label": "25 日 · Gran Vía → 丽池公园",
+        "mode": "walking",
+        "ids": [
+          "g",
+          "m",
+          "ci",
+          "a",
+          "r"
+        ],
+        "day": 1
+      },
+      {
+        "label": "25 日 · 丽池公园 → Gran Vía",
+        "mode": "walking",
+        "ids": [
+          "r",
+          "g"
+        ],
+        "day": 1
+      },
+      {
+        "label": "25 日 · 太阳门与马约尔夜游",
+        "mode": "walking",
+        "ids": [
+          "g",
+          "s",
+          "p",
+          "call",
+          "g"
+        ],
+        "day": 1
+      },
+      {
+        "label": "26 日 · 王宫与主教座堂",
+        "mode": "walking",
+        "ids": [
+          "g",
+          "o",
+          "k",
+          "c"
+        ],
+        "day": 2
+      },
+      {
+        "label": "26 日 · 花园 → 德波神庙",
+        "mode": "walking",
+        "ids": [
+          "c",
+          "j",
+          "e",
+          "d"
+        ],
+        "day": 2
+      },
+      {
+        "label": "26 日 · 经 Callao 至 Gran Vía",
+        "mode": "walking",
+        "ids": [
+          "d",
+          "call",
+          "g"
+        ],
+        "day": 2
+      },
+      {
+        "label": "27 日 · 地铁 5 号线",
+        "mode": "transit",
+        "ids": [
+          "g",
+          "l"
+        ],
+        "day": 3
+      },
+      {
+        "label": "27 日 · 市集 → 文学区 → 普拉多",
+        "mode": "walking",
+        "ids": [
+          "l",
+          "el",
+          "b",
+          "sa",
+          "pr"
+        ],
+        "day": 3
+      },
+      {
+        "label": "27 日 · 普拉多 → Gran Vía",
+        "mode": "walking",
+        "ids": [
+          "pr",
+          "g"
+        ],
+        "day": 3
+      },
+      {
+        "label": "28 日 · 丘埃卡街区散步",
+        "mode": "walking",
+        "ids": [
+          "g",
+          "ch",
+          "call"
+        ],
+        "day": 4
+      },
+      {
+        "label": "28 日 · 若从 Atocha 发车",
+        "mode": "transit",
+        "ids": [
+          "g",
+          "at"
+        ],
+        "day": 4
+      },
+      {
+        "label": "28 日 · 若从 Chamartín 发车",
+        "mode": "transit",
+        "ids": [
+          "g",
+          "cm"
+        ],
+        "day": 4
+      }
+    ],
+    "subtitle": "市中心示意 · 分段导航"
+  }
+}
