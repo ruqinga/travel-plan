@@ -134,6 +134,11 @@ button.row{width:100%;margin:0;border:0;border-radius:0;background:none;text-ali
 
 /* map */
 .mapwrap svg{display:block;width:100%;height:auto}
+.maptabs{display:flex;gap:3px;padding:8px;background:var(--paper)}
+.maptabs button{flex:1;background:transparent;border:0;border-radius:9px;color:var(--tint);font:inherit;font-size:14px;padding:9px 0;cursor:pointer}
+.maptabs button[aria-pressed=true]{color:white;background:var(--tint)}
+.mapwrap.zoom{overflow:auto;max-height:65vh}
+.mapwrap.zoom svg{width:200%}
 .mapwrap svg text{pointer-events:none}
 .mapwrap svg a{cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;font-size:13px;color:var(--ink2);border-top:.5px solid var(--sep)}
@@ -335,9 +340,10 @@ if(T.from) info.push(['pin','var(--red)','出发地',T.from]);
 info.push(['cal','var(--red)','日期', D0 ? (D0===D1 ? fd(D0) : `${fd(D0)} – ${fd(D1)}`) : '待定']);
 if(T.people) info.push(['ppl','var(--tint)','人数', T.people+' 人']);
 if(T.mode) info.push([modeIcon(T.mode),'var(--green)','交通', T.mode]);
-h += `<section class="sec"><div class="grp">${info.map(r=>`<div class="row ico">${icon(r[0],r[1])}<span class="lab t">${esc(r[2])}</span><span class="val">${esc(r[3])}</span></div>`).join('')}</div>
+const infoBlock = `<section class="sec"><div class="grp">${info.map(r=>`<div class="row ico">${icon(r[0],r[1])}<span class="lab t">${esc(r[2])}</span><span class="val">${esc(r[3])}</span></div>`).join('')}</div>
   ${T.overview?`<p class="sf">${esc(T.overview)}</p>`:''}</section>`;
 
+if(!T.map?.segments) h+=infoBlock;
 /* countdown (web only) */
 const EV = T._events || [];
 if(status!=='gone' && EV.length){
@@ -413,10 +419,25 @@ if((T.todos||[]).length){
 if((T.tips||[]).length){
   h += `<section class="sec" id="tips"><div class="sh"><h2>贴士</h2></div><div class="grp">${T.tips.map(t=>`<div class="row" style="align-items:flex-start"><span class="lab"><span class="t"><b>${esc(t.title)}</b></span><span class="d">${esc(t.text)}</span></span></div>`).join('')}</div></section>`;
 }
+if(T.map?.segments) h+=infoBlock;
 if(T.band) h += `<div class="band"><b>${esc(T.band.text||'')}</b>${T.band.note?`<span>${esc(T.band.note)}</span>`:''}</div>`;
 h += `</div>`;
 h += `<p class="upd">${T.updated?`最后更新 ${esc(T.updated)} · `:''}<a href="../">全部行程</a></p>`;
 document.getElementById('app').innerHTML = h;
+document.querySelector('.maptabs')?.addEventListener('click',e=>{
+  const btn=e.target.closest('button'), wrap=document.querySelector('#map .mapwrap');
+  if(!btn)return;
+  if(btn.id==='enlarge'){
+    const z=wrap.classList.toggle('zoom');
+    btn.textContent=z?'还原':'放大';btn.setAttribute('aria-pressed',String(z));
+    wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2;
+    return;
+  }
+  const focus=Number(btn.dataset.focus);
+  document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  document.querySelectorAll('[data-mapday]').forEach(a=>a.style.display=focus<0||+a.dataset.mapday===focus?'':'none');
+  wrap.innerHTML=renderMap('',{focus});
+});
 
 /* ---------- todos: tap to check ---------- */
 function renderTodos(pop){
@@ -474,9 +495,9 @@ function mapCard(){
     const rows=T.map.segments.map(seg=>{
       const pts=seg.ids.map(id=>T.map.points[id]);
       const url=routeUrl(pts,seg.mode);
-      return `<a class="row ico noexp" href="${esc(url)}" target="_blank" rel="noopener">${icon('route',dayColor(days[seg.day],seg.day))}<span class="lab t">${esc(seg.label)}</span>${I('out','go')}</a>`;
+      return `<a data-mapday="${seg.day}" class="row ico noexp" href="${esc(url)}" target="_blank" rel="noopener">${icon('route',dayColor(days[seg.day],seg.day))}<span class="lab"><span class="t">${esc(seg.label)}</span><span class="d">${pts.map(p=>esc(p.name)).join(' → ')}</span></span>${I('out','go')}</a>`;
     });
-    return `<section class="sec" id="map"><div class="sh"><h2>路线地图</h2><span class="aside">${esc(T.map.subtitle)}</span></div><div class="grp"><div class="mapwrap">${renderMap('')}</div>${rows.join('')}</div><p class="sf">点图钉查看地点，点列表打开 Google 地图。28 日按车票选择车站。</p></section>`;
+    return `<section class="sec" id="map"><div class="sh"><h2>路线地图</h2><span class="aside">${esc(T.map.subtitle)}</span></div><div class="grp"><div class="maptabs noexp" role="group" aria-label="路线筛选">${[-1,...new Set(T.map.segments.filter(v=>v.day>0).map(v=>v.day))].map(i=>`<button data-focus="${i}" aria-pressed="${i===-1}">${i<0?'全部':esc(T.map.segments.find(v=>v.day===i).label.split('·')[0].trim())}</button>`).join('')}<button id="enlarge" aria-pressed="false">放大</button></div><div class="mapwrap">${renderMap('')}</div>${rows.join('')}</div><p class="sf">彩线表示游览顺序。点图钉查看地点，点列表打开 Google 地图导航。28 日按车票选择车站。</p></section>`;
   }
   const all = routeUrl(allRoutePts(), T.travelmode || inferMode());
   const per = days.length>1 ? days.map((d,i)=>[d,i,routeUrl(dayPts(d),dayMode(d))]).filter(x=>x[2]) : [];
@@ -500,7 +521,7 @@ function routeUrl(pts, mode){
   return u;
 }
 function renderMap(routeLink, o={}){
-  const M = T.map, P = M.points, ids = Object.keys(P);
+  const M = T.map, P = M.points, focus=o.focus??-1, ids=focus<0?Object.keys(P):[...new Set(M.segments.filter(v=>v.day===focus).flatMap(v=>v.ids))];
   let la0=Infinity,la1=-Infinity,lo0=Infinity,lo1=-Infinity;
   ids.filter(k=>!P[k].offmap).forEach(k=>{const p=P[k];la0=Math.min(la0,p.lat);la1=Math.max(la1,p.lat);lo0=Math.min(lo0,p.lon);lo1=Math.max(lo1,p.lon);});
   if(M.bounds) [la0,lo0,la1,lo1] = M.bounds;
@@ -517,6 +538,7 @@ function renderMap(routeLink, o={}){
     if(a.name){ const c=a.labelAt||a.poly.reduce((m,p)=>[m[0]+p[0]/a.poly.length,m[1]+p[1]/a.poly.length],[0,0]);
       s += `<text x="${X(c[1])}" y="${Y(c[0])}" fill="var(--green)" font-size="14" font-weight="600" text-anchor="middle" transform="rotate(${a.rotate||0} ${X(c[1])} ${Y(c[0])})" opacity=".9">${esc(a.name)}</text>`; }
   });
+  (M.water||[]).forEach(poly=>s+=`<path d="${path(poly,1)}" fill="var(--map-water)" stroke="var(--tint)" stroke-opacity=".35"/>`);
   (M.labels||[]).forEach(l=>{ s += `<text x="${X(l.lon)}" y="${Y(l.lat)}" fill="${l.sea?'var(--tint)':'var(--map-ink)'}" font-size="${l.size||13}" font-weight="500" text-anchor="middle" opacity=".7" letter-spacing="2">${esc(l.text)}</text>`; });
   const legend = [];
   (M.lines||[]).forEach(L=>{
@@ -524,6 +546,7 @@ function renderMap(routeLink, o={}){
     if(L.name) legend.push([MARK[L.color]||L.color||'var(--map-ink)', L.name, L.dash]);
   });
   days.forEach((d,i)=>{
+    if(focus>=0&&focus!==i)return;
     const c = dayColor(d,i), r = (d.route||[]).map(id=>P[id]&&Object.assign({id},P[id])).filter(Boolean);
     if(r.length<2) return;
     if(!d.noLegend) legend.push([c, d.mapLabel || (days.length>1?`第 ${i+1} 天`:'路线'), '']);
@@ -544,7 +567,7 @@ function renderMap(routeLink, o={}){
   });
   if(routeLink) s += `<a href="${esc(routeLink)}" target="_blank" rel="noopener" aria-label="在 Google 地图打开路线"><rect width="${W}" height="${H}" fill="#000" fill-opacity="0"/></a>`;
   const pinned = {};
-  days.forEach((d,i)=>(d.items||[]).forEach(it=>{ if(it.pt && P[it.pt] && !P[it.pt].offmap){ (pinned[it.pt]=pinned[it.pt]||[]).push({n:it._n, c:MARK[it.mark]||dayColor(d,i), time:it.time}); } }));
+  days.forEach((d,i)=>(d.items||[]).forEach(it=>{ if((focus<0||focus===i) && it.pt && P[it.pt] && !P[it.pt].offmap){ (pinned[it.pt]=pinned[it.pt]||[]).push({n:it._n, c:MARK[it.mark]||dayColor(d,i), time:it.time}); } }));
   ids.forEach(id=>{
     const p=P[id]; if(p.offmap) return; const x=X(p.lon), y=Y(p.lat), pins=pinned[id];
     const lk = `<a href="${esc(gmap(ploc(p)))}" target="_blank" rel="noopener">`;
@@ -554,11 +577,12 @@ function renderMap(routeLink, o={}){
     } else {
       s += `${lk}<circle cx="${x}" cy="${y}" r="12" fill="#000" fill-opacity="0"/><circle cx="${x}" cy="${y}" r="${p.kind==='minor'?3.5:5.5}" fill="#fff" stroke="${p.big?'var(--red)':'var(--map-ink)'}" stroke-width="${p.big?3:2}"/></a>`;
     }
-    if(p.label!==false){
+    if(p.metro)s+=`<g transform="translate(${x},${y})" pointer-events="none"><rect x="-9" y="-8" width="18" height="16" rx="4" fill="var(--tint)"/><text y="4" font-size="12" font-weight="700" fill="white" text-anchor="middle">M</text></g>`;
+    if(p.label!==false||p.metro||focus>=0){
       const anc = p.anchor || (x > W*0.62 ? 'end' : 'start'), dx = anc==='end'?-14:(anc==='middle'?0:14);
       const ty = y + (p.dy!=null ? p.dy : (pins?-14:4));
       const t = (pins && p.time!==false && pins[0].time) ? `<tspan font-size="11.5" fill="var(--map-ink)" font-weight="600">${esc(pins[0].time)} </tspan>` : '';
-      s += `<text x="${x+dx}" y="${ty}" font-size="${p.big?15:12.5}" font-weight="${p.big?700:600}" fill="var(--ink)" text-anchor="${anc}" paint-order="stroke" stroke="var(--map-land)" stroke-width="3.5" stroke-linejoin="round">${t}${esc(p.name)}</text>`;
+      s += `<text x="${x+dx}" y="${ty}" font-size="${focus>=0?16:p.big?15:12.5}" font-weight="${p.big?700:600}" fill="var(--ink)" text-anchor="${anc}" paint-order="stroke" stroke="var(--map-land)" stroke-width="3.5" stroke-linejoin="round">${t}${esc(p.name)}</text>`;
     }
   });
   const kmpx = 111.32/sc, nice=[.5,1,2,5,10,20,50,100], km = nice.find(n=>n/kmpx>55)||100, px=km/kmpx;
